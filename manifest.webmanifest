@@ -1,0 +1,20 @@
+{
+  "name": "長者健腦小遊戲",
+  "short_name": "健腦遊戲",
+  "description": "專為長者設計的廣東話離線記憶與認知小遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF9F0",
+  "theme_color": "#1E5F74",
+  "lang": "zh-HK",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
