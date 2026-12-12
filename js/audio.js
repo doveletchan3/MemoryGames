@@ -159,7 +159,8 @@
           var wasSpeaking = Boolean(global.speechSynthesis.speaking || global.speechSynthesis.pending);
           stopSpeech();
 
-          var spokenText = text.replace(/喇/g, '嘞');
+          // Apple iOS zh-HK TTS reads both 喇 and 嘞 as high-flat laa1; map to 呀 (aa3, tone 3) for natural warm intonation
+          var spokenText = text.replace(/喇/g, '呀');
           var utterance = new global.SpeechSynthesisUtterance(spokenText);
           if (zhHkVoice) {
             utterance.voice = zhHkVoice;
