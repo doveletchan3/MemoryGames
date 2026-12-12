@@ -110,7 +110,7 @@
           global.AudioManager.playCompleteChime();
           callbacks.onInstruction('做得好！你由細到大順序撳晒所有數字啦！', 'good_job', false);
           global.AudioManager.speak('做得好！', 'good_job', true);
-          callbacks.onComplete('你成功完成晒 ' + ROUND_COUNTS.length + ' 關數字順序啦！');
+          callbacks.onComplete('你成功完成晒 ' + ROUND_COUNTS.length + ' 關數字順序喇！');
         } else {
           state.isLocked = true;
           global.AudioManager.playMatchChime();

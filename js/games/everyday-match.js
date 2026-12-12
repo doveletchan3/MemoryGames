@@ -344,11 +344,11 @@
         state.isCompleted = true;
         global.AudioManager.playCompleteChime();
         callbacks.onInstruction('做得好！你答晒所有生活配對題目啦！', 'good_job', true);
-        callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題生活配對啦！');
+        callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題生活配對喇！');
       } else {
         global.AudioManager.playMatchChime();
-        global.AudioManager.speak('答啱啦，係' + opt.label, 'everyday_correct', false);
-        callbacks.onInstruction('答啱啦！係「' + opt.label + '」，好叻呀！', 'everyday_correct', false);
+        global.AudioManager.speak('答啱喇，係' + opt.label, 'everyday_correct', false);
+        callbacks.onInstruction('答啱喇！係「' + opt.label + '」，好叻呀！', 'everyday_correct', false);
 
         clearPendingTimer();
         state.nextTimer = global.setTimeout(function () {

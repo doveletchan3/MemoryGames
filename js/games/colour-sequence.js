@@ -198,7 +198,7 @@
           global.AudioManager.playCompleteChime();
           callbacks.onInstruction('做得好！你記晒所有顏色次序啦！', 'good_job', false);
           global.AudioManager.speak('做得好！', 'good_job', true);
-          callbacks.onComplete('你成功完成晒 ' + ROUND_LENGTHS.length + ' 關顏色順序啦！');
+          callbacks.onComplete('你成功完成晒 ' + ROUND_LENGTHS.length + ' 關顏色順序喇！');
         } else {
           state.isPlayingSequence = true;
           global.AudioManager.playMatchChime();
