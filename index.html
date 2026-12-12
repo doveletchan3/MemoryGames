@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#1E5F74">
   <title>長者健腦小遊戲</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./assets/icons/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
@@ -69,15 +70,15 @@
 
           <article class="game-tile game-tile-active">
             <div class="game-tile-header">
-              <span class="game-tile-emoji" aria-hidden="true">🎨</span>
+              <span class="game-tile-emoji" aria-hidden="true">☕</span>
               <div>
-                <h2 class="game-tile-title">顏色順序</h2>
-                <p class="game-tile-desc">睇清楚顏色同形狀次序，跟住撳出嚟。</p>
+                <h2 class="game-tile-title">生活配對</h2>
+                <p class="game-tile-desc">睇清楚日常情況，揀出啱用嘅物件。</p>
               </div>
             </div>
             <div class="game-tile-footer">
-              <span id="stat-colour-sequence" class="game-stat">已完成：0 次</span>
-              <button id="btn-start-colour" class="btn btn-primary btn-large" type="button">
+              <span id="stat-everyday-match" class="game-stat">已完成：0 次</span>
+              <button id="btn-start-everyday" class="btn btn-primary btn-large" type="button">
                 開始玩
               </button>
             </div>
@@ -147,19 +148,26 @@
         </div>
       </section>
 
-      <!-- GAME 2: COLOUR SEQUENCE VIEW -->
-      <section id="view-colour-sequence" class="view view-game is-hidden" aria-label="顏色順序">
+      <!-- GAME 2: EVERYDAY MATCH VIEW -->
+      <section id="view-everyday-match" class="view view-game is-hidden" aria-label="生活配對">
         <div class="game-controls-bar">
           <div class="game-status-group">
-            <span id="colour-round" class="status-pill">關卡：1 / 3</span>
-            <span id="colour-step" class="status-pill">進度：0 / 2</span>
+            <span id="everyday-round" class="status-pill">題目：1 / 5</span>
           </div>
           <div class="game-status-group">
-            <button id="btn-colour-replay" class="btn btn-voice" type="button">再看一次</button>
-            <button id="btn-colour-restart" class="btn btn-secondary" type="button">重新開始</button>
+            <button id="btn-everyday-restart" class="btn btn-secondary" type="button">重新開始</button>
           </div>
         </div>
-        <div id="colour-board" class="colour-board" role="group" aria-label="顏色與形狀按鈕區"></div>
+        <div class="everyday-layout">
+          <div class="everyday-prompt-card">
+            <span id="everyday-prompt-emoji" class="everyday-prompt-emoji" aria-hidden="true">🌧️</span>
+            <div class="everyday-prompt-text">
+              <h2 id="everyday-prompt-title" class="everyday-prompt-title">落雨啦</h2>
+              <p id="everyday-prompt-question" class="everyday-prompt-question">出街要攞乜嘢呀？</p>
+            </div>
+          </div>
+          <div id="everyday-board" class="everyday-board" role="group" aria-label="生活配對選項區"></div>
+        </div>
       </section>
 
       <!-- GAME 3: ODD ONE OUT VIEW -->
@@ -232,7 +240,7 @@
   <script src="./js/storage.js"></script>
   <script src="./js/audio.js"></script>
   <script src="./js/games/memory-match.js"></script>
-  <script src="./js/games/colour-sequence.js"></script>
+  <script src="./js/games/everyday-match.js"></script>
   <script src="./js/games/odd-one-out.js"></script>
   <script src="./js/games/number-order.js"></script>
   <script src="./js/app.js"></script>

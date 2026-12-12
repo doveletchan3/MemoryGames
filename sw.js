@@ -1,4 +1,4 @@
-const CACHE_NAME = 'memory-app-v2';
+const CACHE_NAME = 'memory-app-v4';
 
 const CORE_ASSETS = [
   './',
@@ -9,9 +9,11 @@ const CORE_ASSETS = [
   './js/storage.js',
   './js/app.js',
   './js/games/memory-match.js',
-  './js/games/colour-sequence.js',
+  './js/games/everyday-match.js',
   './js/games/odd-one-out.js',
   './js/games/number-order.js',
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/icon-512.png',
   './assets/icons/icon.svg'
 ];
 

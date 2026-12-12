@@ -18,17 +18,17 @@
 
     dom.viewHome = document.getElementById('view-home');
     dom.viewMemoryMatch = document.getElementById('view-memory-match');
-    dom.viewColourSequence = document.getElementById('view-colour-sequence');
+    dom.viewEverydayMatch = document.getElementById('view-everyday-match');
     dom.viewOddOneOut = document.getElementById('view-odd-one-out');
     dom.viewNumberOrder = document.getElementById('view-number-order');
 
     dom.btnStartMemory = document.getElementById('btn-start-memory');
-    dom.btnStartColour = document.getElementById('btn-start-colour');
+    dom.btnStartEveryday = document.getElementById('btn-start-everyday');
     dom.btnStartOdd = document.getElementById('btn-start-odd');
     dom.btnStartNumber = document.getElementById('btn-start-number');
 
     dom.statMemoryMatch = document.getElementById('stat-memory-match');
-    dom.statColourSequence = document.getElementById('stat-colour-sequence');
+    dom.statEverydayMatch = document.getElementById('stat-everyday-match');
     dom.statOddOneOut = document.getElementById('stat-odd-one-out');
     dom.statNumberOrder = document.getElementById('stat-number-order');
     dom.totalCompletedText = document.getElementById('total-completed-text');
@@ -64,7 +64,7 @@
 
   function updateStatsUI() {
     dom.statMemoryMatch.textContent = '已完成：' + appState.memoryMatchCompleted + ' 次';
-    dom.statColourSequence.textContent = '已完成：' + appState.colourSequenceCompleted + ' 次';
+    dom.statEverydayMatch.textContent = '已完成：' + appState.colourSequenceCompleted + ' 次';
     dom.statOddOneOut.textContent = '已完成：' + appState.game3Completed + ' 次';
     dom.statNumberOrder.textContent = '已完成：' + appState.game4Completed + ' 次';
     var total = global.AppStorage.getTotalCompleted(appState);
@@ -73,7 +73,7 @@
 
   function stopAllGames() {
     global.MemoryMatchGame.stop();
-    global.ColourSequenceGame.stop();
+    global.EverydayMatchGame.stop();
     global.OddOneOutGame.stop();
     global.NumberOrderGame.stop();
   }
@@ -81,7 +81,7 @@
   function hideAllViews() {
     dom.viewHome.classList.add('is-hidden');
     dom.viewMemoryMatch.classList.add('is-hidden');
-    dom.viewColourSequence.classList.add('is-hidden');
+    dom.viewEverydayMatch.classList.add('is-hidden');
     dom.viewOddOneOut.classList.add('is-hidden');
     dom.viewNumberOrder.classList.add('is-hidden');
     dom.gameCompleteModal.classList.add('is-hidden');
@@ -109,9 +109,9 @@
     if (gameId === 'memory') {
       dom.viewMemoryMatch.classList.remove('is-hidden');
       global.MemoryMatchGame.start(appState.memoryMatchDifficulty, true);
-    } else if (gameId === 'colour') {
-      dom.viewColourSequence.classList.remove('is-hidden');
-      global.ColourSequenceGame.start(true);
+    } else if (gameId === 'everyday') {
+      dom.viewEverydayMatch.classList.remove('is-hidden');
+      global.EverydayMatchGame.start(true);
     } else if (gameId === 'odd') {
       dom.viewOddOneOut.classList.remove('is-hidden');
       global.OddOneOutGame.start(true);
@@ -179,10 +179,10 @@
       openGameView('memory');
     });
 
-    dom.btnStartColour.addEventListener('click', function () {
+    dom.btnStartEveryday.addEventListener('click', function () {
       global.AudioManager.unlock();
       global.AudioManager.playTapChime();
-      openGameView('colour');
+      openGameView('everyday');
     });
 
     dom.btnStartOdd.addEventListener('click', function () {
@@ -272,7 +272,7 @@
       }
     });
 
-    global.ColourSequenceGame.init({
+    global.EverydayMatchGame.init({
       onInstruction: function (text, key, shouldSpeak) {
         setInstruction(text, key, shouldSpeak);
       },

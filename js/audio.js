@@ -5,6 +5,7 @@
   var audioCtx = null;
   var soundEnabled = true;
   var currentFallbackAudio = null;
+  var speechDelayTimer = null;
   var lastInstruction = {
     text: '歡迎嚟到健腦小遊戲，請揀一個遊戲開始玩！',
     key: 'welcome'
@@ -22,12 +23,8 @@
     watermelon: './assets/audio/watermelon.mp3',
     grape: './assets/audio/grape.mp3',
     strawberry: './assets/audio/strawberry.mp3',
-    red: './assets/audio/red.mp3',
-    blue: './assets/audio/blue.mp3',
-    yellow: './assets/audio/yellow.mp3',
-    green: './assets/audio/green.mp3',
-    colour_watch: './assets/audio/colour_watch.mp3',
-    colour_your_turn: './assets/audio/colour_your_turn.mp3',
+    everyday_intro: './assets/audio/everyday_intro.mp3',
+    everyday_correct: './assets/audio/everyday_correct.mp3',
     odd_intro: './assets/audio/odd_intro.mp3',
     odd_correct: './assets/audio/odd_correct.mp3',
     number_intro: './assets/audio/number_intro.mp3',
@@ -65,9 +62,15 @@
   }
 
   function stopSpeech() {
+    if (speechDelayTimer !== null) {
+      global.clearTimeout(speechDelayTimer);
+      speechDelayTimer = null;
+    }
     if (global.speechSynthesis && typeof global.speechSynthesis.cancel === 'function') {
       try {
-        global.speechSynthesis.cancel();
+        if (global.speechSynthesis.speaking || global.speechSynthesis.pending) {
+          global.speechSynthesis.cancel();
+        }
       } catch (err) {
         // Ignore
       }
@@ -83,14 +86,22 @@
     }
   }
 
-  function findZhHkVoice() {
-    if (!global.speechSynthesis || typeof global.speechSynthesis.getVoices !== 'function') {
+  function findZhHkVoice(voices) {
+    if (!voices || !voices.length) {
       return null;
     }
-    var voices = global.speechSynthesis.getVoices() || [];
     for (var i = 0; i < voices.length; i++) {
       var lang = (voices[i].lang || '').toLowerCase().replace('_', '-');
-      if (lang === 'zh-hk' || lang.indexOf('zh-hk') === 0) {
+      var name = (voices[i].name || '').toLowerCase();
+      if (
+        lang === 'zh-hk' ||
+        lang.indexOf('zh-hk') === 0 ||
+        lang.indexOf('yue') === 0 ||
+        name.indexOf('sin-ji') !== -1 ||
+        name.indexOf('sinji') !== -1 ||
+        name.indexOf('cantonese') !== -1 ||
+        name.indexOf('hong kong') !== -1
+      ) {
         return voices[i];
       }
     }
@@ -132,23 +143,54 @@
     }
 
     unlock();
-    stopSpeech();
 
-    var zhHkVoice = findZhHkVoice();
-    if (zhHkVoice && global.SpeechSynthesisUtterance) {
+    if (global.speechSynthesis && global.SpeechSynthesisUtterance) {
+      var voices = [];
       try {
-        var utterance = new global.SpeechSynthesisUtterance(text);
-        utterance.voice = zhHkVoice;
-        utterance.lang = 'zh-HK';
-        utterance.rate = 0.88;
-        utterance.pitch = 1.0;
-        global.speechSynthesis.speak(utterance);
-        return;
+        voices = global.speechSynthesis.getVoices() || [];
       } catch (err) {
-        // Fall through to local MP3 map
+        voices = [];
+      }
+
+      var zhHkVoice = findZhHkVoice(voices);
+      // On iPadOS, getVoices() may be empty initially; still try lang='zh-HK' so system voice speaks
+      if (zhHkVoice || voices.length === 0) {
+        try {
+          var wasSpeaking = Boolean(global.speechSynthesis.speaking || global.speechSynthesis.pending);
+          stopSpeech();
+
+          var utterance = new global.SpeechSynthesisUtterance(text);
+          if (zhHkVoice) {
+            utterance.voice = zhHkVoice;
+          }
+          utterance.lang = 'zh-HK';
+          utterance.rate = 0.88;
+          utterance.pitch = 1.0;
+          utterance.onerror = function () {
+            playFallbackMp3(key);
+          };
+
+          if (wasSpeaking) {
+            // Brief delay avoids iOS WebKit bug where cancel() + speak() in same tick drops speech
+            speechDelayTimer = global.setTimeout(function () {
+              speechDelayTimer = null;
+              try {
+                global.speechSynthesis.speak(utterance);
+              } catch (err) {
+                playFallbackMp3(key);
+              }
+            }, 60);
+          } else {
+            global.speechSynthesis.speak(utterance);
+          }
+          return;
+        } catch (err) {
+          // Fall through to local MP3 map
+        }
       }
     }
 
+    stopSpeech();
     playFallbackMp3(key);
   }
 
@@ -212,7 +254,7 @@
 
   if (global.speechSynthesis && typeof global.speechSynthesis.addEventListener === 'function') {
     global.speechSynthesis.addEventListener('voiceschanged', function () {
-      findZhHkVoice();
+      findZhHkVoice(global.speechSynthesis.getVoices() || []);
     });
   }
 

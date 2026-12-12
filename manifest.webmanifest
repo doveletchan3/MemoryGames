@@ -11,6 +11,18 @@
   "lang": "zh-HK",
   "icons": [
     {
+      "src": "./assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "./assets/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
