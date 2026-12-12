@@ -177,11 +177,55 @@
         { id: 'banana', label: '香蕉', emoji: '🍌', image: './assets/images/banana.jpg', isCorrect: false },
         { id: 'bag', label: '環保袋', emoji: '🛍️', image: './assets/images/bag.jpg', isCorrect: false }
       ]
+    },
+    {
+      promptEmoji: '💦',
+      promptTitle: '洗完面',
+      question: '要用乜嘢抹乾塊面呀？',
+      options: [
+        { id: 'towel', label: '毛巾', emoji: '🧣', image: './assets/images/towel.jpg', isCorrect: true },
+        { id: 'key', label: '鎖匙', emoji: '🔑', image: './assets/images/key.jpg', isCorrect: false },
+        { id: 'watch', label: '手錶', emoji: '⌚', image: './assets/images/watch.jpg', isCorrect: false },
+        { id: 'bus', label: '巴士', emoji: '🚌', image: './assets/images/bus.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '💡',
+      promptTitle: '屋企停電好黑',
+      question: '要用乜嘢照亮呀？',
+      options: [
+        { id: 'flashlight', label: '電筒', emoji: '🔦', image: './assets/images/flashlight.jpg', isCorrect: true },
+        { id: 'bread', label: '麵包', emoji: '🍞', image: './assets/images/bread.jpg', isCorrect: false },
+        { id: 'shoes', label: '波鞋', emoji: '👟', image: './assets/images/shoes.jpg', isCorrect: false },
+        { id: 'grape', label: '提子', emoji: '🍇', image: './assets/images/grape.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '🚌',
+      promptTitle: '搭車買嘢',
+      question: '出街要帶邊樣放銀紙同卡呀？',
+      options: [
+        { id: 'wallet', label: '銀包', emoji: '👛', image: './assets/images/wallet.jpg', isCorrect: true },
+        { id: 'toothbrush', label: '牙刷', emoji: '🪥', image: './assets/images/toothbrush.jpg', isCorrect: false },
+        { id: 'watermelon', label: '西瓜', emoji: '🍉', image: './assets/images/watermelon.jpg', isCorrect: false },
+        { id: 'chair', label: '木椅', emoji: '🪑', image: './assets/images/chair.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '🍲',
+      promptTitle: '裝飯食餸',
+      question: '要用乜嘢裝白飯呀？',
+      options: [
+        { id: 'bowl', label: '飯碗', emoji: '🥣', image: './assets/images/bowl.jpg', isCorrect: true },
+        { id: 'glasses', label: '眼鏡', emoji: '👓', image: './assets/images/glasses.jpg', isCorrect: false },
+        { id: 'umbrella', label: '雨遮', emoji: '☂️', image: './assets/images/umbrella.jpg', isCorrect: false },
+        { id: 'pen', label: '原子筆', emoji: '🖊️', image: './assets/images/pen.jpg', isCorrect: false }
+      ]
     }
   ];
 
   var TOTAL_ROUNDS = 5;
-  var NEXT_DELAY_MS = 2200;
+  var NEXT_DELAY_MS = 5000;
 
   var state = {
     questionPool: [],

@@ -91,11 +91,101 @@
         { id: 'turtle', label: '烏龜', emoji: '🐢', image: './assets/images/turtle.jpg', isOdd: false },
         { id: 'glasses', label: '眼鏡', emoji: '👓', image: './assets/images/glasses.jpg', isOdd: true }
       ]
+    },
+    {
+      hint: '有三樣係蔬菜，邊一樣唔同類？',
+      items: [
+        { id: 'carrot', label: '紅蘿蔔', emoji: '🥕', image: './assets/images/carrot.jpg', isOdd: false },
+        { id: 'corn', label: '粟米', emoji: '🌽', image: './assets/images/corn.jpg', isOdd: false },
+        { id: 'broccoli', label: '西蘭花', emoji: '🥦', image: './assets/images/broccoli.jpg', isOdd: false },
+        { id: 'shoes', label: '波鞋', emoji: '👟', image: './assets/images/shoes.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係天上見到嘅嘢，邊一樣唔同類？',
+      items: [
+        { id: 'sun', label: '太陽', emoji: '☀️', image: './assets/images/sun.jpg', isOdd: false },
+        { id: 'moon', label: '月亮', emoji: '🌙', image: './assets/images/moon.jpg', isOdd: false },
+        { id: 'star', label: '星星', emoji: '⭐', image: './assets/images/star.jpg', isOdd: false },
+        { id: 'rice', label: '白飯', emoji: '🍚', image: './assets/images/rice.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係樂器，邊一樣唔同類？',
+      items: [
+        { id: 'piano', label: '鋼琴', emoji: '🎹', image: './assets/images/piano.jpg', isOdd: false },
+        { id: 'guitar', label: '結他', emoji: '🎸', image: './assets/images/guitar.jpg', isOdd: false },
+        { id: 'drum', label: '大鼓', emoji: '🥁', image: './assets/images/drum.jpg', isOdd: false },
+        { id: 'apple', label: '蘋果', emoji: '🍎', image: './assets/images/apple.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係甜品小食，邊一樣唔同類？',
+      items: [
+        { id: 'cake', label: '蛋糕', emoji: '🍰', image: './assets/images/cake.jpg', isOdd: false },
+        { id: 'cookie', label: '曲奇餅', emoji: '🍪', image: './assets/images/cookie.jpg', isOdd: false },
+        { id: 'icecream', label: '雪糕', emoji: '🍦', image: './assets/images/icecream.jpg', isOdd: false },
+        { id: 'key', label: '鎖匙', emoji: '🔑', image: './assets/images/key.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係昆蟲，邊一樣唔同類？',
+      items: [
+        { id: 'butterfly', label: '蝴蝶', emoji: '🦋', image: './assets/images/butterfly.jpg', isOdd: false },
+        { id: 'bee', label: '蜜蜂', emoji: '🐝', image: './assets/images/bee.jpg', isOdd: false },
+        { id: 'ant', label: '螞蟻', emoji: '🐜', image: './assets/images/ant.jpg', isOdd: false },
+        { id: 'tea', label: '熱茶', emoji: '🍵', image: './assets/images/tea.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係波類運動，邊一樣唔同類？',
+      items: [
+        { id: 'football', label: '足球', emoji: '⚽', image: './assets/images/football.jpg', isOdd: false },
+        { id: 'basketball', label: '籃球', emoji: '🏀', image: './assets/images/basketball.jpg', isOdd: false },
+        { id: 'tennis', label: '網球', emoji: '🎾', image: './assets/images/tennis.jpg', isOdd: false },
+        { id: 'book', label: '書本', emoji: '📖', image: './assets/images/book.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係廚房煮食用具，邊一樣唔同類？',
+      items: [
+        { id: 'pot', label: '煮食煲', emoji: '🍲', image: './assets/images/pot.jpg', isOdd: false },
+        { id: 'pan', label: '煎鍋', emoji: '🍳', image: './assets/images/pan.jpg', isOdd: false },
+        { id: 'knife', label: '菜刀', emoji: '🔪', image: './assets/images/knife.jpg', isOdd: false },
+        { id: 'bus', label: '巴士', emoji: '🚌', image: './assets/images/bus.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係個人清潔用品，邊一樣唔同類？',
+      items: [
+        { id: 'toothbrush', label: '牙刷', emoji: '🪥', image: './assets/images/toothbrush.jpg', isOdd: false },
+        { id: 'soap', label: '番梘', emoji: '🧼', image: './assets/images/soap.jpg', isOdd: false },
+        { id: 'comb', label: '梳子', emoji: '🪮', image: './assets/images/comb.jpg', isOdd: false },
+        { id: 'banana', label: '香蕉', emoji: '🍌', image: './assets/images/banana.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係飾物配件，邊一樣唔同類？',
+      items: [
+        { id: 'watch', label: '手錶', emoji: '⌚', image: './assets/images/watch.jpg', isOdd: false },
+        { id: 'glasses', label: '眼鏡', emoji: '👓', image: './assets/images/glasses.jpg', isOdd: false },
+        { id: 'hat', label: '帽', emoji: '🧢', image: './assets/images/hat.jpg', isOdd: false },
+        { id: 'watermelon', label: '西瓜', emoji: '🍉', image: './assets/images/watermelon.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係大自然風景，邊一樣唔同類？',
+      items: [
+        { id: 'mountain', label: '高山', emoji: '⛰️', image: './assets/images/mountain.jpg', isOdd: false },
+        { id: 'wave', label: '海浪', emoji: '🌊', image: './assets/images/wave.jpg', isOdd: false },
+        { id: 'rainbow', label: '彩虹', emoji: '🌈', image: './assets/images/rainbow.jpg', isOdd: false },
+        { id: 'phone', label: '電話', emoji: '📱', image: './assets/images/phone.jpg', isOdd: true }
+      ]
     }
   ];
 
   var TOTAL_ROUNDS = 5;
-  var NEXT_DELAY_MS = 2200;
+  var NEXT_DELAY_MS = 5000;
 
   var state = {
     puzzlePool: [],

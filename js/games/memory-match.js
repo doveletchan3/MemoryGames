@@ -244,7 +244,7 @@
           global.AudioManager.playCompleteChime();
           dom.completePanel.classList.remove('is-hidden');
           callbacks.onInstruction('做得好！你成功配對晒所有生果啦！', 'good_job', true);
-        }, 1000);
+        }, 4000);
       } else {
         renderBoard();
         global.AudioManager.playMatchChime();
