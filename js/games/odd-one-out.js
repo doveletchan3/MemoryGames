@@ -46,12 +46,59 @@
         { id: 'rice', label: '白飯', emoji: '🍚', image: './assets/images/rice.jpg', isOdd: false },
         { id: 'umbrella', label: '雨遮', emoji: '☂️', image: './assets/images/umbrella.jpg', isOdd: true }
       ]
+    },
+    {
+      hint: '有三樣係屋企傢俬電器，邊一樣唔同類？',
+      items: [
+        { id: 'bed', label: '睡床', emoji: '🛏️', image: './assets/images/bed.jpg', isOdd: false },
+        { id: 'chair', label: '木椅', emoji: '🪑', image: './assets/images/chair.jpg', isOdd: false },
+        { id: 'clock', label: '時鐘', emoji: '🕰️', image: './assets/images/clock.jpg', isOdd: false },
+        { id: 'grape', label: '提子', emoji: '🍇', image: './assets/images/grape.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係花草樹木，邊一樣唔同類？',
+      items: [
+        { id: 'flower', label: '櫻花', emoji: '🌸', image: './assets/images/flower.jpg', isOdd: false },
+        { id: 'sunflower', label: '太陽花', emoji: '🌻', image: './assets/images/sunflower.jpg', isOdd: false },
+        { id: 'tree', label: '大樹', emoji: '🌳', image: './assets/images/tree.jpg', isOdd: false },
+        { id: 'spoon', label: '湯匙', emoji: '🥄', image: './assets/images/spoon.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係食飯餐具，邊一樣唔同類？',
+      items: [
+        { id: 'chopsticks', label: '筷子', emoji: '🥢', image: './assets/images/chopsticks.jpg', isOdd: false },
+        { id: 'spoon', label: '湯匙', emoji: '🥄', image: './assets/images/spoon.jpg', isOdd: false },
+        { id: 'bowl', label: '飯碗', emoji: '🥣', image: './assets/images/bowl.jpg', isOdd: false },
+        { id: 'hat', label: '帽', emoji: '🧢', image: './assets/images/hat.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係文具，邊一樣唔同類？',
+      items: [
+        { id: 'pen', label: '原子筆', emoji: '🖊️', image: './assets/images/pen.jpg', isOdd: false },
+        { id: 'book', label: '書本', emoji: '📖', image: './assets/images/book.jpg', isOdd: false },
+        { id: 'scissors', label: '較剪', emoji: '✂️', image: './assets/images/scissors.jpg', isOdd: false },
+        { id: 'strawberry', label: '士多啤梨', emoji: '🍓', image: './assets/images/strawberry.jpg', isOdd: true }
+      ]
+    },
+    {
+      hint: '有三樣係水中動物，邊一樣唔同類？',
+      items: [
+        { id: 'fish', label: '金魚', emoji: '🐠', image: './assets/images/fish.jpg', isOdd: false },
+        { id: 'crab', label: '螃蟹', emoji: '🦀', image: './assets/images/crab.jpg', isOdd: false },
+        { id: 'turtle', label: '烏龜', emoji: '🐢', image: './assets/images/turtle.jpg', isOdd: false },
+        { id: 'glasses', label: '眼鏡', emoji: '👓', image: './assets/images/glasses.jpg', isOdd: true }
+      ]
     }
   ];
 
   var TOTAL_ROUNDS = 5;
+  var NEXT_DELAY_MS = 2200;
 
   var state = {
+    puzzlePool: [],
     roundList: [],
     roundIndex: 0,
     currentItems: [],
@@ -91,6 +138,17 @@
     }
   }
 
+  function drawFreshPuzzles(count) {
+    var picked = [];
+    while (picked.length < count) {
+      if (state.puzzlePool.length === 0) {
+        state.puzzlePool = shuffleArray(PUZZLES);
+      }
+      picked.push(state.puzzlePool.pop());
+    }
+    return picked;
+  }
+
   function updateStatusUI() {
     dom.roundText.textContent = '題目：' + (state.roundIndex + 1) + ' / ' + TOTAL_ROUNDS;
   }
@@ -116,11 +174,11 @@
         var img = document.createElement('img');
         img.className = 'card-image';
         img.alt = item.label;
-        img.src = item.image;
         img.addEventListener('error', function () {
           img.classList.add('is-hidden');
           emojiFallback.classList.remove('is-hidden');
         });
+        img.src = item.image;
 
         var label = document.createElement('div');
         label.className = 'card-label';
@@ -155,8 +213,7 @@
       if (state.roundIndex + 1 >= TOTAL_ROUNDS) {
         state.isCompleted = true;
         global.AudioManager.playCompleteChime();
-        callbacks.onInstruction('做得好！你搵晒所有唔同類嘅物件啦！', 'good_job', false);
-        global.AudioManager.speak('做得好！', 'good_job', true);
+        callbacks.onInstruction('做得好！你搵晒所有唔同類嘅物件啦！', 'good_job', true);
         callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題分類練習啦！');
       } else {
         global.AudioManager.playMatchChime();
@@ -170,8 +227,8 @@
           state.nextTimer = null;
           renderBoard();
           var nextPuzzle = state.roundList[state.roundIndex];
-          callbacks.onInstruction(nextPuzzle.hint, 'odd_intro', false);
-        }, 1400);
+          callbacks.onInstruction(nextPuzzle.hint, 'odd_intro', true);
+        }, NEXT_DELAY_MS);
       }
       return;
     }
@@ -183,7 +240,7 @@
 
   function startNewGame(shouldSpeakIntro) {
     clearPendingTimer();
-    state.roundList = shuffleArray(PUZZLES).slice(0, TOTAL_ROUNDS);
+    state.roundList = drawFreshPuzzles(TOTAL_ROUNDS);
     state.roundIndex = 0;
     state.isLocked = false;
     state.isCompleted = false;

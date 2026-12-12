@@ -43,7 +43,7 @@
         { id: 'tea', label: '茶杯', emoji: '🍵', image: './assets/images/tea.jpg', isCorrect: true },
         { id: 'shirt', label: '上衣', emoji: '👕', image: './assets/images/shirt.jpg', isCorrect: false },
         { id: 'car', label: '私家車', emoji: '🚗', image: './assets/images/car.jpg', isCorrect: false },
-        { id: 'orange', label: '橙', emoji: './assets/images/orange.jpg', isCorrect: false }
+        { id: 'orange', label: '橙', emoji: '🍊', image: './assets/images/orange.jpg', isCorrect: false }
       ]
     },
     {
@@ -67,12 +67,124 @@
         { id: 'cat', label: '貓仔', emoji: '🐱', image: './assets/images/cat.jpg', isCorrect: false },
         { id: 'cup', label: '水杯', emoji: '🥤', image: './assets/images/cup.jpg', isCorrect: false }
       ]
+    },
+    {
+      promptEmoji: '🧼',
+      promptTitle: '返到屋企洗手',
+      question: '洗手要用乜嘢呀？',
+      options: [
+        { id: 'soap', label: '番梘', emoji: '🧼', image: './assets/images/soap.jpg', isCorrect: true },
+        { id: 'key', label: '鎖匙', emoji: '🔑', image: './assets/images/key.jpg', isCorrect: false },
+        { id: 'grape', label: '提子', emoji: '🍇', image: './assets/images/grape.jpg', isCorrect: false },
+        { id: 'watch', label: '手錶', emoji: '⌚', image: './assets/images/watch.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '🚪',
+      promptTitle: '出街鎖門',
+      question: '鎖門要用乜嘢呀？',
+      options: [
+        { id: 'key', label: '鎖匙', emoji: '🔑', image: './assets/images/key.jpg', isCorrect: true },
+        { id: 'towel', label: '毛巾', emoji: '🧻', image: './assets/images/towel.jpg', isCorrect: false },
+        { id: 'bowl', label: '飯碗', emoji: '🥣', image: './assets/images/bowl.jpg', isCorrect: false },
+        { id: 'hat', label: '帽', emoji: '🧢', image: './assets/images/hat.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '❄️',
+      promptTitle: '天氣凍啦',
+      question: '出街要著乜嘢保暖呀？',
+      options: [
+        { id: 'coat', label: '外套', emoji: '🧥', image: './assets/images/coat.jpg', isCorrect: true },
+        { id: 'strawberry', label: '士多啤梨', emoji: '🍓', image: './assets/images/strawberry.jpg', isCorrect: false },
+        { id: 'pen', label: '原子筆', emoji: '🖊️', image: './assets/images/pen.jpg', isCorrect: false },
+        { id: 'phone', label: '電話', emoji: '📱', image: './assets/images/phone.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '🥬',
+      promptTitle: '去街市買餸',
+      question: '買完餸要用乜嘢裝返屋企呀？',
+      options: [
+        { id: 'bag', label: '環保袋', emoji: '🛍️', image: './assets/images/bag.jpg', isCorrect: true },
+        { id: 'scissors', label: '較剪', emoji: '✂️', image: './assets/images/scissors.jpg', isCorrect: false },
+        { id: 'dog', label: '狗仔', emoji: '🐶', image: './assets/images/dog.jpg', isCorrect: false },
+        { id: 'rice', label: '白飯', emoji: '🍚', image: './assets/images/rice.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '✍️',
+      promptTitle: '寫低電話號碼',
+      question: '寫字要用乜嘢呀？',
+      options: [
+        { id: 'pen', label: '原子筆', emoji: '🖊️', image: './assets/images/pen.jpg', isCorrect: true },
+        { id: 'spoon', label: '湯匙', emoji: '🥄', image: './assets/images/spoon.jpg', isCorrect: false },
+        { id: 'shoes', label: '波鞋', emoji: '👟', image: './assets/images/shoes.jpg', isCorrect: false },
+        { id: 'orange', label: '橙', emoji: '🍊', image: './assets/images/orange.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '⏰',
+      promptTitle: '想知依家幾點',
+      question: '可以睇乜嘢知時間呀？',
+      options: [
+        { id: 'watch', label: '手錶', emoji: '⌚', image: './assets/images/watch.jpg', isCorrect: true },
+        { id: 'bread', label: '麵包', emoji: '🍞', image: './assets/images/bread.jpg', isCorrect: false },
+        { id: 'umbrella', label: '雨遮', emoji: '☂️', image: './assets/images/umbrella.jpg', isCorrect: false },
+        { id: 'bird', label: '雀仔', emoji: '🐦', image: './assets/images/bird.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '📞',
+      promptTitle: '同屋企人傾偈',
+      question: '打電話要用乜嘢呀？',
+      options: [
+        { id: 'phone', label: '電話', emoji: '📱', image: './assets/images/phone.jpg', isCorrect: true },
+        { id: 'flower', label: '花朵', emoji: '🌸', image: './assets/images/flower.jpg', isCorrect: false },
+        { id: 'chopsticks', label: '筷子', emoji: '🥢', image: './assets/images/chopsticks.jpg', isCorrect: false },
+        { id: 'hat', label: '帽', emoji: '🧢', image: './assets/images/hat.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '☀️',
+      promptTitle: '太陽好猛',
+      question: '出街戴乜嘢遮太陽呀？',
+      options: [
+        { id: 'hat', label: '帽', emoji: '🧢', image: './assets/images/hat.jpg', isCorrect: true },
+        { id: 'tea', label: '茶杯', emoji: '🍵', image: './assets/images/tea.jpg', isCorrect: false },
+        { id: 'book', label: '書本', emoji: '📖', image: './assets/images/book.jpg', isCorrect: false },
+        { id: 'bed', label: '睡床', emoji: '🛏️', image: './assets/images/bed.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '🍲',
+      promptTitle: '飲熱湯',
+      question: '飲湯要用乜嘢呀？',
+      options: [
+        { id: 'spoon', label: '湯匙', emoji: '🥄', image: './assets/images/spoon.jpg', isCorrect: true },
+        { id: 'key', label: '鎖匙', emoji: '🔑', image: './assets/images/key.jpg', isCorrect: false },
+        { id: 'coat', label: '外套', emoji: '🧥', image: './assets/images/coat.jpg', isCorrect: false },
+        { id: 'car', label: '私家車', emoji: '🚗', image: './assets/images/car.jpg', isCorrect: false }
+      ]
+    },
+    {
+      promptEmoji: '✉️',
+      promptTitle: '剪開信封',
+      question: '剪開信封要用乜嘢呀？',
+      options: [
+        { id: 'scissors', label: '較剪', emoji: '✂️', image: './assets/images/scissors.jpg', isCorrect: true },
+        { id: 'apple', label: '蘋果', emoji: '🍎', image: './assets/images/apple.jpg', isCorrect: false },
+        { id: 'banana', label: '香蕉', emoji: '🍌', image: './assets/images/banana.jpg', isCorrect: false },
+        { id: 'bag', label: '環保袋', emoji: '🛍️', image: './assets/images/bag.jpg', isCorrect: false }
+      ]
     }
   ];
 
   var TOTAL_ROUNDS = 5;
+  var NEXT_DELAY_MS = 2200;
 
   var state = {
+    questionPool: [],
     roundList: [],
     roundIndex: 0,
     isLocked: false,
@@ -114,6 +226,17 @@
     }
   }
 
+  function drawFreshQuestions(count) {
+    var picked = [];
+    while (picked.length < count) {
+      if (state.questionPool.length === 0) {
+        state.questionPool = shuffleArray(QUESTIONS);
+      }
+      picked.push(state.questionPool.pop());
+    }
+    return picked;
+  }
+
   function renderQuestion() {
     var q = state.roundList[state.roundIndex];
     dom.roundText.textContent = '題目：' + (state.roundIndex + 1) + ' / ' + TOTAL_ROUNDS;
@@ -139,11 +262,11 @@
         var img = document.createElement('img');
         img.className = 'card-image';
         img.alt = opt.label;
-        img.src = opt.image;
         img.addEventListener('error', function () {
           img.classList.add('is-hidden');
           emojiFallback.classList.remove('is-hidden');
         });
+        img.src = opt.image;
 
         var label = document.createElement('div');
         label.className = 'card-label';
@@ -176,8 +299,7 @@
       if (state.roundIndex + 1 >= TOTAL_ROUNDS) {
         state.isCompleted = true;
         global.AudioManager.playCompleteChime();
-        callbacks.onInstruction('做得好！你答晒所有生活配對題目啦！', 'good_job', false);
-        global.AudioManager.speak('做得好！', 'good_job', true);
+        callbacks.onInstruction('做得好！你答晒所有生活配對題目啦！', 'good_job', true);
         callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題生活配對啦！');
       } else {
         global.AudioManager.playMatchChime();
@@ -191,8 +313,8 @@
           state.nextTimer = null;
           renderQuestion();
           var nextQ = state.roundList[state.roundIndex];
-          callbacks.onInstruction(nextQ.promptTitle + '，' + nextQ.question, 'everyday_intro', false);
-        }, 1400);
+          callbacks.onInstruction(nextQ.promptTitle + '，' + nextQ.question, 'everyday_intro', true);
+        }, NEXT_DELAY_MS);
       }
       return;
     }
@@ -204,7 +326,7 @@
 
   function startNewGame(shouldSpeakIntro) {
     clearPendingTimer();
-    state.roundList = shuffleArray(QUESTIONS).slice(0, TOTAL_ROUNDS);
+    state.roundList = drawFreshQuestions(TOTAL_ROUNDS);
     state.roundIndex = 0;
     state.isLocked = false;
     state.isCompleted = false;

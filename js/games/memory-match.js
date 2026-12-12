@@ -145,11 +145,11 @@
       var img = document.createElement('img');
       img.className = 'card-image';
       img.alt = card.label;
-      img.src = card.image;
       img.addEventListener('error', function () {
         img.classList.add('is-hidden');
         emojiFallback.classList.remove('is-hidden');
       });
+      img.src = card.image;
 
       var label = document.createElement('div');
       label.className = 'card-label';
@@ -229,14 +229,22 @@
 
       if (state.matchedPairs >= state.totalPairs) {
         state.isCompleted = true;
+        state.isLocked = true;
         renderBoard();
-        global.AudioManager.playCompleteChime();
+        global.AudioManager.playMatchChime();
+        global.AudioManager.speak('配對成功，' + card.label, 'memory_match_found', false);
         var winText = '做得好！你用咗 ' + state.moves + ' 步完成配對啦！';
         dom.completeDesc.textContent = winText;
-        dom.completePanel.classList.remove('is-hidden');
-        callbacks.onInstruction('做得好！你成功配對晒所有生果啦！', 'good_job', false);
-        global.AudioManager.speak('做得好！', 'good_job', true);
         callbacks.onComplete(state.moves);
+
+        clearPendingTimer();
+        state.mismatchTimer = global.setTimeout(function () {
+          state.mismatchTimer = null;
+          state.isLocked = false;
+          global.AudioManager.playCompleteChime();
+          dom.completePanel.classList.remove('is-hidden');
+          callbacks.onInstruction('做得好！你成功配對晒所有生果啦！', 'good_job', true);
+        }, 1000);
       } else {
         renderBoard();
         global.AudioManager.playMatchChime();
