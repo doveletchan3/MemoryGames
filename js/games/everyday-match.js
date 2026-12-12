@@ -343,7 +343,7 @@
       if (state.roundIndex + 1 >= TOTAL_ROUNDS) {
         state.isCompleted = true;
         global.AudioManager.playCompleteChime();
-        callbacks.onInstruction('做得好！你答晒所有生活配對題目啦！', 'good_job', true);
+        callbacks.onInstruction('做得好！你答晒所有生活配對題目喇！', 'good_job', true);
         callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題生活配對喇！');
       } else {
         global.AudioManager.playMatchChime();

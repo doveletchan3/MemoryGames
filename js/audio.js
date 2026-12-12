@@ -159,7 +159,8 @@
           var wasSpeaking = Boolean(global.speechSynthesis.speaking || global.speechSynthesis.pending);
           stopSpeech();
 
-          var utterance = new global.SpeechSynthesisUtterance(text);
+          var spokenText = text.replace(/喇/g, '嘞');
+          var utterance = new global.SpeechSynthesisUtterance(spokenText);
           if (zhHkVoice) {
             utterance.voice = zhHkVoice;
           }

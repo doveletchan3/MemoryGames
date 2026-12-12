@@ -232,7 +232,7 @@
         appState = global.AppStorage.resetAll();
         updateStatsUI();
         closeResetModal();
-        setInstruction('已經重設進度，可以重新開始玩啦！', 'welcome', true);
+        setInstruction('已經重設進度，可以重新開始玩喇！', 'welcome', true);
       }
     });
   }

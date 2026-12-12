@@ -233,7 +233,7 @@
         renderBoard();
         global.AudioManager.playMatchChime();
         global.AudioManager.speak('配對成功，' + card.label, 'memory_match_found', false);
-        var winText = '做得好！你用咗 ' + state.moves + ' 步完成配對啦！';
+        var winText = '做得好！你用咗 ' + state.moves + ' 步完成配對喇！';
         dom.completeDesc.textContent = winText;
         callbacks.onComplete(state.moves);
 
@@ -243,7 +243,7 @@
           state.isLocked = false;
           global.AudioManager.playCompleteChime();
           dom.completePanel.classList.remove('is-hidden');
-          callbacks.onInstruction('做得好！你成功配對晒所有生果啦！', 'good_job', true);
+          callbacks.onInstruction('做得好！你成功配對晒所有生果喇！', 'good_job', true);
         }, 4000);
       } else {
         renderBoard();
