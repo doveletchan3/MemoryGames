@@ -107,10 +107,18 @@
       if (state.nextExpected > state.totalInRound) {
         if (state.roundIndex + 1 >= ROUND_COUNTS.length) {
           state.isCompleted = true;
-          global.AudioManager.playCompleteChime();
-          callbacks.onInstruction('做得好！你由細到大順序撳晒所有數字喇！', 'good_job', true);
-          global.AudioManager.speak('做得好！', 'good_job', true);
-          callbacks.onComplete('你成功完成晒 ' + ROUND_COUNTS.length + ' 關數字順序喇！');
+          state.isLocked = true;
+          global.AudioManager.playMatchChime();
+          global.AudioManager.speak(String(num), 'num_' + num, false);
+
+          clearPendingTimer();
+          state.nextTimer = global.setTimeout(function () {
+            state.nextTimer = null;
+            state.isLocked = false;
+            global.AudioManager.playCompleteChime();
+            callbacks.onInstruction('做得好！你由細到大順序撳晒所有數字喇！', 'good_job', true);
+            callbacks.onComplete('你成功完成晒 ' + ROUND_COUNTS.length + ' 關數字順序喇！');
+          }, 4000);
         } else {
           state.isLocked = true;
           global.AudioManager.playMatchChime();

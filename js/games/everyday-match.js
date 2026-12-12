@@ -342,9 +342,17 @@
 
       if (state.roundIndex + 1 >= TOTAL_ROUNDS) {
         state.isCompleted = true;
-        global.AudioManager.playCompleteChime();
-        callbacks.onInstruction('做得好！你答晒所有生活配對題目喇！', 'good_job', true);
-        callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題生活配對喇！');
+        global.AudioManager.playMatchChime();
+        global.AudioManager.speak('答啱喇，係' + opt.label, 'everyday_correct', false);
+        callbacks.onInstruction('答啱喇！係「' + opt.label + '」，好叻呀！', 'everyday_correct', false);
+
+        clearPendingTimer();
+        state.nextTimer = global.setTimeout(function () {
+          state.nextTimer = null;
+          global.AudioManager.playCompleteChime();
+          callbacks.onInstruction('做得好！你答晒所有生活配對題目喇！', 'good_job', true);
+          callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題生活配對喇！');
+        }, 4000);
       } else {
         global.AudioManager.playMatchChime();
         global.AudioManager.speak('答啱喇，係' + opt.label, 'everyday_correct', false);

@@ -302,9 +302,17 @@
 
       if (state.roundIndex + 1 >= TOTAL_ROUNDS) {
         state.isCompleted = true;
-        global.AudioManager.playCompleteChime();
-        callbacks.onInstruction('做得好！你搵晒所有唔同類嘅物件喇！', 'good_job', true);
-        callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題分類練習喇！');
+        global.AudioManager.playMatchChime();
+        global.AudioManager.speak('答啱喇，' + item.label + '唔同類！', 'odd_correct', false);
+        callbacks.onInstruction('答啱喇！「' + item.label + '」的確唔同類，好眼力！', 'odd_correct', false);
+
+        clearPendingTimer();
+        state.nextTimer = global.setTimeout(function () {
+          state.nextTimer = null;
+          global.AudioManager.playCompleteChime();
+          callbacks.onInstruction('做得好！你搵晒所有唔同類嘅物件喇！', 'good_job', true);
+          callbacks.onComplete('你成功完成晒 ' + TOTAL_ROUNDS + ' 題分類練習喇！');
+        }, 4000);
       } else {
         global.AudioManager.playMatchChime();
         global.AudioManager.speak('答啱喇，' + item.label + '唔同類！', 'odd_correct', false);

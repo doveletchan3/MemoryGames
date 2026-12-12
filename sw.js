@@ -1,4 +1,4 @@
-const CACHE_NAME = 'memory-app-v9';
+const CACHE_NAME = 'memory-app-v10';
 
 const CORE_ASSETS = [
   './',
